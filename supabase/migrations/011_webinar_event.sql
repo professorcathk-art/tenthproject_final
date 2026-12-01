@@ -1,0 +1,2 @@
+ALTER TABLE webinar_signups
+  ADD COLUMN IF NOT EXISTS event TEXT;

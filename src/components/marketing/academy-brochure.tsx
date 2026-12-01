@@ -2,6 +2,7 @@
 
 import { JoinLifetimeButton } from "@/components/membership/join-lifetime-button";
 import { MembershipSyllabus } from "@/components/membership/membership-syllabus";
+import { WebinarSignupButton } from "@/components/marketing/webinar-signup-dialog";
 
 const TITLE = "Tenth Project 會員：Vibe Coding 與 AI Agent 從零到高手全攻略";
 const BADGE = "🔥 限時Lifetime 終身會員優惠";
@@ -47,6 +48,7 @@ export function AcademyBrochure() {
           一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <WebinarSignupButton />
           <JoinLifetimeButton />
         </div>
       </header>
@@ -195,6 +197,7 @@ export function AcademyBrochure() {
           一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <WebinarSignupButton />
           <JoinLifetimeButton variant="dark">立即加入 Lifetime 會員</JoinLifetimeButton>
         </div>
       </section>

@@ -187,8 +187,17 @@ export function WebinarLeadsTable({
             onClick={() =>
               downloadCsv(
                 "webinar-signups.csv",
-                [labels.createdAt, labels.name, labels.email, labels.whatsapp, labels.status],
-                rows.map((row) => [new Date(row.created_at).toLocaleString(), row.name, row.email, row.whatsapp, row.status]),
+                [labels.createdAt, labels.name, labels.email, labels.whatsapp, "場次", labels.status],
+                rows.map((row) => [
+                  new Date(row.created_at).toLocaleString(),
+                  row.name,
+                  row.email,
+                  row.whatsapp,
+                  row.event === "2026-12-10" || new Date(row.created_at) >= new Date("2026-12-01T00:00:00+08:00")
+                    ? "2026-12-10 20:00 HKT"
+                    : row.event || "",
+                  row.status,
+                ]),
               )
             }
           >
@@ -200,13 +209,14 @@ export function WebinarLeadsTable({
         <p className="text-sm text-slate-500">{labels.webinarsHint}</p>
       ) : (
         <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-          <Table className="min-w-[760px]">
+          <Table className="min-w-[860px]">
             <TableHeader>
               <TableRow className="bg-slate-50 dark:bg-slate-900">
                 <TableHead>{labels.createdAt}</TableHead>
                 <TableHead>{labels.name}</TableHead>
                 <TableHead>{labels.email}</TableHead>
                 <TableHead>{labels.whatsapp}</TableHead>
+                <TableHead>場次</TableHead>
                 <TableHead>{labels.status}</TableHead>
                 <TableHead />
               </TableRow>
@@ -218,6 +228,11 @@ export function WebinarLeadsTable({
                   <TableCell className="font-medium">{row.name}</TableCell>
                   <TableCell>{row.email}</TableCell>
                   <TableCell>{row.whatsapp}</TableCell>
+                  <TableCell>
+                    {row.event === "2026-12-10" || new Date(row.created_at) >= new Date("2026-12-01T00:00:00+08:00")
+                      ? "12月10日 晚上8時"
+                      : "—"}
+                  </TableCell>
                   <TableCell>
                     <StatusSelect value={row.status} labels={labels} onChange={(status) => onStatus(row.id, status)} />
                   </TableCell>

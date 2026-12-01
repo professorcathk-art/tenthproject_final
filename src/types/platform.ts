@@ -128,6 +128,7 @@ export interface WebinarSignup {
   name: string;
   email: string;
   whatsapp: string;
+  event: string | null;
   status: "pending" | "contacted" | "closed";
   created_at: string;
 }

@@ -848,16 +848,25 @@ export async function getMemberByEmail(email: string): Promise<Member | null> {
   return store.members.find((member) => member.email === normalized) ?? null;
 }
 
-export async function createWebinarSignup(data: Omit<WebinarSignup, "id" | "status" | "created_at">) {
+export async function createWebinarSignup(data: Omit<WebinarSignup, "id" | "status" | "created_at" | "event"> & { event?: string | null }) {
   const signup: WebinarSignup = {
     id: uuidv4(),
     status: "pending",
+    event: data.event ?? null,
     created_at: new Date().toISOString(),
-    ...data,
+    name: data.name,
+    email: data.email,
+    whatsapp: data.whatsapp,
   };
 
   if (isSupabaseConfigured()) {
-    const { error } = await createServiceClient().from("webinar_signups").insert(signup);
+    const supabase = createServiceClient();
+    let { error } = await supabase.from("webinar_signups").insert(signup);
+    if (error && /event/.test(error.message)) {
+      const { event: _event, ...withoutEvent } = signup;
+      const retry = await supabase.from("webinar_signups").insert(withoutEvent);
+      error = retry.error;
+    }
     if (error) throw new Error(error.message);
     return signup;
   }

@@ -1,3 +1,9 @@
 {
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/cron/webinar-digest",
+      "schedule": "0 1 * * *"
+    }
+  ]
 }
