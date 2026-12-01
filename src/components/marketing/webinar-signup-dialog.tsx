@@ -58,10 +58,21 @@ export function WebinarSignupButton({ className = "" }: { className?: string }) 
           setSubmitted(false);
           setError("");
         }}
-        className={`inline-flex h-14 min-w-36 flex-col items-center justify-center rounded-full bg-amber-400 px-6 text-slate-950 shadow-[0_0_28px_rgba(251,191,36,0.75)] transition hover:bg-amber-300 ${className}`}
+        className={`group relative inline-flex min-h-[4.75rem] w-full items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-amber-200 via-amber-400 to-orange-400 px-5 py-3.5 text-left text-slate-950 shadow-[0_0_0_1px_rgba(255,255,255,0.55),0_14px_36px_-8px_rgba(245,158,11,0.95)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.7),0_20px_44px_-8px_rgba(245,158,11,1)] sm:w-auto ${className}`}
       >
-        <span className="text-sm font-bold leading-none">{locale === "en" ? "Register free" : "免費報名"}</span>
-        <span className="mt-1 text-xs font-semibold leading-none">{locale === "en" ? "December session" : "12月分享會"}</span>
+        <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.7),transparent_42%)]" />
+        <span className="relative flex min-w-[8.5rem] flex-col gap-1.5">
+          <span className="text-[17px] font-bold leading-none tracking-[0.04em]">
+            {locale === "en" ? "Register free" : "免費報名"}
+          </span>
+          <span className="text-[15px] font-semibold leading-none tracking-tight text-slate-900/80">
+            {locale === "en" ? "December session" : "12月分享會"}
+          </span>
+        </span>
+        <span className="relative flex h-12 min-w-12 flex-col items-center justify-center rounded-xl bg-slate-950 px-2.5 text-amber-200 shadow-inner">
+          <span className="text-[11px] font-semibold leading-none tracking-wide">12/10</span>
+          <span className="mt-1 text-sm font-bold leading-none">8pm</span>
+        </span>
       </button>
       <Dialog
         open={open}
