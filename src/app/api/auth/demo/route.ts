@@ -34,19 +34,33 @@ export async function POST(request: NextRequest) {
   let name = "";
   let password = "";
   let mode: "login" | "signup" = "login";
+  let company = "";
+  let openedAt = Number.NaN;
   try {
     const body = await request.json();
     if (typeof body.email === "string") email = body.email;
     if (typeof body.name === "string") name = body.name;
     if (typeof body.password === "string") password = body.password;
+    if (typeof body.company === "string") company = body.company;
+    if (typeof body.openedAt === "number") openedAt = body.openedAt;
     if (body.mode === "signup") mode = "signup";
   } catch {
     return NextResponse.json({ error: "invalid_body", message: "請輸入電郵和密碼。" }, { status: 400 });
   }
 
+  if (mode === "signup" && company.trim()) {
+    return NextResponse.json({ success: true, isAdmin: false, plan: "free", paid: false });
+  }
+  if (mode === "signup") {
+    const elapsed = Date.now() - openedAt;
+    if (!Number.isFinite(openedAt) || elapsed < 800 || elapsed > 12 * 60 * 60 * 1000) {
+      return NextResponse.json({ error: "rejected", message: "請再試一次註冊。" }, { status: 400 });
+    }
+  }
+
   const result = mode === "signup" ? await signupWithPassword(email, password, name) : await loginWithPassword(email, password);
   if (!result.ok) {
-    const status = result.code === "invalid_input" ? 400 : result.code === "already_exists" ? 409 : 401;
+    const status = result.code === "invalid_input" || result.code === "rejected" ? 400 : result.code === "already_exists" ? 409 : 401;
     return NextResponse.json({ error: result.code, message: result.message }, { status });
   }
 

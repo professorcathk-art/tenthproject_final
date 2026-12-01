@@ -4,11 +4,12 @@ import { createAnonClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { ensureMemberRecord } from "@/lib/auth/membership";
 import { applyPrepaidLifetime } from "@/lib/membership/lifetime-invites";
 import { isAdminEmail } from "@/lib/auth/admin";
+import { isAutomatedSignup } from "@/lib/auth/signup-guard";
 import { getCheckoutBaseUrl } from "@/lib/stripe";
 
 export type AuthResult =
   | { ok: true; userId: string; email: string; name: string; isAdmin: boolean }
-  | { ok: false; code: "invalid_input" | "no_account" | "invalid_password" | "already_exists" | "unavailable"; message: string };
+  | { ok: false; code: "invalid_input" | "no_account" | "invalid_password" | "already_exists" | "unavailable" | "rejected"; message: string };
 
 const MIN_PASSWORD = 6;
 
@@ -168,8 +169,19 @@ export async function signupWithPassword(emailRaw: string, password: string, nam
   if (!validEmail(email) || password.length < MIN_PASSWORD || !name) {
     return { ok: false, code: "invalid_input", message: "請輸入姓名、有效電郵，以及至少 6 位密碼。" };
   }
+  if (isAutomatedSignup(name, email)) {
+    return { ok: false, code: "rejected", message: "請使用真實姓名和常用電郵註冊。" };
+  }
   if (!isSupabaseConfigured()) {
     return { ok: false, code: "unavailable", message: "註冊服務尚未設定，請稍後再試。" };
+  }
+  const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  const recent = await createAdminClient()
+    .from("members")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", since);
+  if (!recent.error && (recent.count ?? 0) >= 8) {
+    return { ok: false, code: "rejected", message: "註冊太頻繁，請稍後再試。" };
   }
 
   const existing = await findAuthUserByEmail(email);

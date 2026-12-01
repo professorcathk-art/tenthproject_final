@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { useI18n } from "@/components/i18n/provider";
 
@@ -30,6 +30,10 @@ function AuthFormInner({ mode, variant = "page" }: AuthFormProps) {
   const recovery = mode === "reset" && (recoveryFromHash || searchParams.get("type") === "recovery" || Boolean(searchParams.get("code")));
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [openedAt, setOpenedAt] = useState(0);
+  useEffect(() => {
+    setOpenedAt(Date.now());
+  }, []);
   const split = variant === "split" && mode !== "reset";
 
   const titles = {
@@ -110,6 +114,8 @@ function AuthFormInner({ mode, variant = "page" }: AuthFormProps) {
           email: submittedEmail,
           name: submittedName,
           password: submittedPassword,
+          company: String(form.get("company") ?? ""),
+          openedAt,
           mode: mode === "signup" ? "signup" : "login",
         }),
       });
@@ -143,7 +149,13 @@ function AuthFormInner({ mode, variant = "page" }: AuthFormProps) {
         <CardDescription>{desc}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="relative space-y-4">
+          {mode === "signup" ? (
+            <div className="pointer-events-none absolute h-0 overflow-hidden opacity-0" aria-hidden="true">
+              <label htmlFor="company">Company</label>
+              <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
+          ) : null}
           {error ? (
             <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
               {error}
