@@ -21,24 +21,25 @@ const PROMPT = `請使用現有專案技術棧，建立一個現代、簡潔、�
 - 純前端運算，不需要後端
 - 程式碼結構清晰，可直接執行`;
 
+const FACTS = ["初始資金：HK$10,000,000", "每月開支：HK$30,000", "每年通脹：5%", "每年回報：2%"];
+
 const STEPS = [
   {
     index: "01",
-    title: "下載 AI 編程工具 Cursor（完全免費）",
+    title: "準備 AI 工具（推薦免費下載 Cursor，或選用你習慣的 AI）",
     description:
-      "若你手邊正好有電腦，歡迎即時跟著操作！前往 cursor.com 下載並免費註冊登入即可開始使用（純屬教學工具推薦，絕無任何轉介分潤）。若你平日習慣使用 ChatGPT、Gemini 或 Perplexity 等其他 AI 工具，亦完全適用。倘若現場環境不便操作，亦可於 Webinar 結束後再依照本頁步驟逐步練習。",
+      "手邊有電腦的話，歡迎前往 cursor.com 免費下載並註冊（純教學推薦，無任何轉介分潤）。你亦可直接使用 ChatGPT、Gemini、Perplexity 等任何熟悉的 AI 工具；若現場不便操作，課後隨時回來練習即可。",
   },
   {
     index: "02",
-    title: "建立空白資料夾並開啟 AI 對話視窗",
+    title: "建立新資料夾並開啟對話框",
     description:
-      "在電腦桌面建立一個全新的空白資料夾（例如命名為 retirement-calc），使用 Cursor 開啟該資料夾，接著按下快捷鍵 Cmd + I（Mac）或 Ctrl + I（Windows）喚出 AI 對話視窗。",
+      "在桌面新增一個空白資料夾並用 Cursor 開啟，按 Cmd + I（Mac）或 Ctrl + I（Windows）開啟 AI 對話框。（若用網頁版 AI，直接開啟新對話即可。）",
   },
   {
     index: "03",
-    title: "一鍵複製下方指令（Prompt），交由 AI 生成網站",
-    description:
-      "直接點擊下方「一鍵複製 Prompt」按鈕，貼上至 Cursor 對話視窗並發送，靜候約 30 秒，你親手打造的第一個 Vibe Coding 退休資金計算機便會自動誕生！",
+    title: "複製以下指令（Prompt）貼上並執行",
+    description: "點擊下方按鈕複製指令，貼上發送，約 30 秒即可生成你的退休資金計算機。",
   },
 ];
 
@@ -86,23 +87,26 @@ export function WebinarTutorial() {
 
       <main className="relative mx-auto max-w-3xl px-4 pb-20 sm:px-6">
         <section className="course-rise pt-8 text-center sm:pt-14">
-          <p className="inline-flex max-w-full flex-wrap justify-center rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-900 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-100">
-            🎯 Webinar 課堂實戰練習 · Vibe Coding 初體驗
+          <p className="inline-flex max-w-full flex-wrap justify-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            Webinar 實戰練習
           </p>
           <h1 className="mx-auto mt-6 max-w-2xl text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 bg-clip-text text-transparent">1,000 萬港幣</span>
+            <span className="bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">1,000 萬港幣</span>
             ，在香港究竟可以維持多久？
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            你是不想過奢華的生活，還是根本不敢去想？本次練習不談艱深理論，我們直接運用 AI 親手打造專屬你的「退休資金計算機」，以真實數據推算理想生活所需的財務底氣。
+            你是不想過奢華生活，還是不敢去想？現在就用 AI 親手寫一個計算機，直接把這筆數算出來。
           </p>
-        </section>
-
-        <section className="course-rise mt-10 rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50 to-indigo-50/70 p-5 text-left shadow-[0_18px_40px_-32px_rgba(79,70,229,0.45)] sm:p-6 dark:border-amber-900/50 dark:from-amber-950/30 dark:to-indigo-950/20">
-          <h2 className="text-lg font-semibold">💡 財務情境假設</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-[15px] dark:text-slate-200">
-            這其實是一道非常現實的財務數學題：假設你目前擁有 HK$10,000,000 積蓄，每月維持簡樸生活，僅花費 HK$30,000；同時設定每年通脹率為 5%、銀行定期或穩健投資回報率為 2%。在通脹持續蠶食購買力的情況下，這筆資金究竟能夠支撐多少年？與其手動按計算機，不如直接透過 AI 建構一個互動網頁來精準測算！
-          </p>
+          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
+            {FACTS.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium whitespace-nowrap text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-8 space-y-4">
@@ -121,7 +125,7 @@ export function WebinarTutorial() {
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:w-auto dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
                 >
-                  前往下載 Cursor (cursor.com) ↗
+                  下載 Cursor (cursor.com) ↗
                 </a>
               ) : null}
             </article>

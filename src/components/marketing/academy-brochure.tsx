@@ -63,19 +63,19 @@ const TESTIMONIALS = [
     name: "Eugene",
     role: "AI Startup 創辦人，估值超 500 萬美元",
     quote:
-      "The clearest starting point if you want to ship SaaS without fighting syntax. You learn to scope small and iterate fast, and you can be building within two hours.",
+      "Immediately useful to my business. I shipped a real SaaS without fighting syntax — scoped it small, moved fast, and was building within two hours.",
   },
   {
     name: "Cody",
     role: "外貿企業負責人，年營收過千萬港元",
     quote:
-      "It shows what happens under the hood: how a model calls a tool, keeps state, and recovers from errors. Clear structure, real depth, and a project you can show.",
+      "It helped me save cost and run the company more efficiently. I can see how a model calls a tool, keeps state, and recovers — then use the project the next day.",
   },
   {
     name: "Mike",
     role: "Secured a job offer from J.P. Morgan",
     quote:
-      "Built for non-coders who want Monday-morning time back, not more theory. Automate admin work, summarize long documents safely, and keep company data secure.",
+      "It helped me secure my dream job at J.P. Morgan. Built for non-coders: automate the admin, summarize long documents safely, and keep company data secure.",
   },
 ];
 
@@ -90,15 +90,14 @@ const FORMAT = [
 export function AcademyBrochure() {
   return (
     <div className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px]">
-        <div className="absolute left-1/2 top-[-180px] h-[420px] w-[min(880px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22),rgba(139,92,246,0.08)_42%,transparent_72%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(15,23,42,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_1px,transparent_1px)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[520px]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(15,23,42,0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.14)_1px,transparent_1px)]" />
       </div>
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <header className="mb-14 max-w-3xl">
         <div>
           <p className="course-rise inline-flex max-w-full flex-wrap rounded-full border border-amber-200/80 bg-amber-50/90 px-3 py-1.5 text-sm font-semibold text-amber-950 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
-            🔥 限時 Lifetime 終身會員優惠 · Tenth Project Club 會員
+            🔥 限時 Lifetime 終身會員優惠
           </p>
           <h1
             className="course-rise mt-5 text-[1.7rem] font-semibold leading-[1.18] tracking-[-0.035em] text-balance text-slate-950 sm:text-4xl lg:text-[2.7rem] dark:text-white"
