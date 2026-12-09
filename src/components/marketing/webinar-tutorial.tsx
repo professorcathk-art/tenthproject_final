@@ -94,9 +94,6 @@ export function WebinarTutorial() {
             <span className="bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">1,000 萬港幣</span>
             ，在香港究竟可以維持多久？
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            你是不想過奢華生活，還是不敢去想？現在就用 AI 親手寫一個計算機，直接把這筆數算出來。
-          </p>
           <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
             {FACTS.map((item) => (
               <li
