@@ -87,8 +87,8 @@ export function JoinModal({
           <DialogDescription>{copy.subtitle}</DialogDescription>
         </DialogHeader>
         <div className="mb-6 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 dark:border-amber-800 dark:from-amber-950/30 dark:to-orange-950/30">
-          <div className="flex items-center gap-2 font-semibold text-amber-900 dark:text-amber-400 mb-1.5">🔥 限時優惠：Lifetime Plan 終身方案</div>
-          <p className="text-sm text-amber-800 dark:text-amber-200 leading-relaxed">原價包含全套核心課程、專案規劃工具、VIP 社群與雙導師支援，總價值達 <span className="line-through opacity-70">HK$12,600 / 年</span>。現在加入即可享一次性付費，<span className="font-bold">終身所有權限及未來更新！</span></p>
+          <div className="mb-1.5 flex items-start gap-2 font-semibold text-amber-900 dark:text-amber-400">🔥 {copy.promoTitle}</div>
+          <p className="text-sm leading-relaxed text-amber-800 dark:text-amber-200">{copy.promo}</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="space-y-1.5">
@@ -127,7 +127,7 @@ export function JoinModal({
           </div>
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
           <DialogFooter>
-            <Button type="submit" disabled={loading} className="w-full sm:w-auto">
+            <Button type="submit" disabled={loading} className="h-12 w-full px-6 text-base sm:w-auto">
               {loading ? copy.submitting : copy.submit}
             </Button>
           </DialogFooter>

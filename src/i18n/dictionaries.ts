@@ -256,7 +256,7 @@ export const dictionaries = {
     },
     courses: {
       badge: "🔥 限時Lifetime 終身會員優惠",
-      title: "Tenth Project 會員：Vibe Coding 與 AI Agent 從零到高手全攻略",
+      title: "Tenth Project Club會員：Vibe Coding 與 AI Agent 從零到工具創作高手MasterClass",
       subtitle: "一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。",
       philosophy: "項目導向學習（PBL）× AI 技術。不背語法，先做出能收款的產品。",
       scheduleTitle: "課程與 Workshop 時程",
@@ -318,12 +318,15 @@ export const dictionaries = {
       webinarWhen: "2026年12月10日（星期四）晚上 8 時（香港時間）",
     },
     joinLifetime: {
-      title: "加入 Tenth Project VIP 終身會員",
+      title: "加入 Tenth Project Club VIP 會員",
       subtitle: "請填寫基本聯絡資訊，系統將導向 Stripe 安全付款頁面。",
       name: "姓名 (Full Name)",
       email: "電子郵件 (Email Address)",
       whatsapp: "WhatsApp 聯絡電話",
-      submit: "前往 Stripe 安全付款 ➔",
+      promoTitle: "限時優惠：Lifetime Plan 終身方案",
+      promo:
+        "享受全套核心課程、專案規劃工具、VIP 社群與雙導師支援等會員福利，與會員們盡情交流，原價 HK$12,600 / 年。現在 Lifetime 計劃限時開放！一次付費，終身享受所有會員權限及未來更新！",
+      submit: "馬上加入鎖定名額",
       submitting: "正在前往付款…",
       error: "無法建立付款，請稍後再試。",
       alreadyPaid: "此電郵已是付費會員，請直接登入，無需重複購買。",
@@ -1139,7 +1142,7 @@ export const dictionaries = {
     },
     courses: {
       badge: "🔥 Limited-time Lifetime membership offer",
-      title: "Tenth Project membership: Vibe Coding and AI Agent from zero to advanced",
+      title: "Tenth Project Club: Vibe Coding and AI Agent MasterClass, from zero to building your own tools",
       subtitle: "Project-based learning × AI. In 21 days, ship a monetisable overseas tool — a StealthWriter-class product with Stripe, even if you start from zero.",
       philosophy: "Project-based learning × AI. Skip grammar drills. Build something that can take payment.",
       scheduleTitle: "Course & workshop schedule",
@@ -1201,12 +1204,15 @@ export const dictionaries = {
       webinarWhen: "Thursday 10 December 2026, 8:00pm HKT",
     },
     joinLifetime: {
-      title: "Join Tenth Project VIP lifetime membership",
+      title: "Join Tenth Project Club VIP",
       subtitle: "Leave your contact details and we will take you to Stripe’s secure checkout.",
       name: "Full name",
       email: "Email address",
       whatsapp: "WhatsApp number",
-      submit: "Continue to Stripe checkout ➔",
+      promoTitle: "Limited-time offer: Lifetime Plan",
+      promo:
+        "Get the full core curriculum, project-planning tools, the VIP community, and support from both mentors — then actually talk with other members. Regular price: HK$12,600 / year. The Lifetime plan is open for a limited time. Pay once, and keep every member benefit and future update for life.",
+      submit: "Join now and lock your seat",
       submitting: "Opening checkout…",
       error: "We could not start checkout. Please try again.",
       alreadyPaid: "This email already has a paid membership. Please sign in instead of purchasing again.",

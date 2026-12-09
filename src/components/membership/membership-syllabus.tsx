@@ -92,6 +92,8 @@ const WORKSHOPS = [
   { lesson: "Lesson 10", title: "OpenClaw 龍蝦 Agent 實戰教學", meta: "從安裝到訓練Openclaw (4 小時線上課)" },
   { lesson: "Lesson 11", title: "Tencent Workbuddy AI Agent 實戰 Workshop", meta: "實戰使用Tencent AI Agent (2 小時線上課)" },
   { lesson: "Lesson 12", title: "Grok AI Agent 實戰 Workshop", meta: "1.5 小時線上課" },
+  { lesson: "Lesson 13", title: "DS Bot x AI Agent 實戰 Workshop", meta: "自動收集投資資訊（1.5 小時線上課）" },
+  { lesson: "Lesson 14", title: "AI Agent 實戰 Workshop", meta: "中小企自動化流程（1.5 小時線上課）" },
 ];
 
 const VIP_PERKS = [
@@ -168,7 +170,7 @@ export function MembershipSyllabus() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {WORKSHOPS.map((item) => (
-            <SoftCard key={item.lesson} className={item.lesson === "Lesson 5" || item.lesson === "Lesson 12" ? "sm:col-span-2" : ""}>
+            <SoftCard key={item.lesson} className={item.lesson === "Lesson 5" ? "sm:col-span-2" : ""}>
               <CardHeader>
                 <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">{item.lesson}</p>
                 <CardTitle className="text-lg">{item.title}</CardTitle>

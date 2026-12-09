@@ -2,9 +2,8 @@
 
 import { JoinLifetimeButton } from "@/components/membership/join-lifetime-button";
 import { MembershipSyllabus } from "@/components/membership/membership-syllabus";
-import { WebinarSignupButton } from "@/components/marketing/webinar-signup-dialog";
 
-const TITLE = "Tenth Project 會員：Vibe Coding 與 AI Agent 從零到高手全攻略";
+const TITLE = "Tenth Project Club會員：Vibe Coding 與 AI Agent 從零到工具創作高手MasterClass";
 const BADGE = "🔥 限時Lifetime 終身會員優惠";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -26,6 +25,27 @@ function InnerCard({ children }: { children: React.ReactNode }) {
   );
 }
 
+const TESTIMONIALS = [
+  {
+    name: "Eugene",
+    role: "AI Startup 創辦人，估值超 500 萬美元",
+    quote:
+      "The best no-fluff starting point if you want to ship SaaS without fighting syntax. It shows you how to scope small and iterate fast — you can get moving in under two hours. Super detailed, and I highly recommend it.",
+  },
+  {
+    name: "Cody",
+    role: "外貿企業負責人，年營收過千萬港元",
+    quote:
+      "Unlike surface-level hype tutorials, this explains what actually happens under the hood: how an LLM decides to call a tool, manage state, and recover from errors. It strikes a rare balance between a clear, structured curriculum and genuine technical depth, and it ends with a benchmarked project you can put on a resume.",
+  },
+  {
+    name: "Mike",
+    role: "Secured a job offer from J.P. Morgan",
+    quote:
+      "Built for non-coders who want time back on Monday morning, not more theory. It focuses on automating repetitive admin work, summarizing long financial and legal documents safely, and keeping company data secure.",
+  },
+];
+
 const FORMAT = [
   "學生在付款後的24小時內，將會被加入 Skool 社群，並可即時瀏覽所有 On-Demand 影片及教學內容。(廣東話教學)",
   "建議同學在 Q&A 與 Live Session 前先完成所有影片教學，以便更有效參與討論。",
@@ -41,21 +61,20 @@ export function AcademyBrochure() {
         <p className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100">
           {BADGE}
         </p>
-        <h1 className="mt-5 text-[2rem] font-semibold leading-[1.15] tracking-[-0.035em] text-slate-950 sm:text-5xl dark:text-white">
+        <h1 className="mt-5 text-[1.65rem] font-semibold leading-[1.2] tracking-[-0.03em] text-balance text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">
           {TITLE}
         </h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
           一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <WebinarSignupButton />
-          <JoinLifetimeButton />
+        <div className="mt-8">
+          <JoinLifetimeButton size="lg" />
         </div>
       </header>
 
       <Section title="🎯 核心理念">
         <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-          採納「項目導向學習（PBL）」機制，結合現代 AI 開發工具鏈（Cursor、Vercel、OpenAI/Claude API）。我們不講空洞理論，專注於帶領會員在實戰中從 0 到 1 獨立開發並上線具備完整商業變現能力的海外級 AI 工具產品。
+          採納「項目導向學習（PBL）」機制，由前阿里技術專家 Felix Zhu 帶領，結合現代 AI 開發工具鏈（Cursor、Vercel、OpenAI/Deepseek API、Supabase、Stripe、Figma、MCP、RAG、Flutter 等）。我們不講空洞理論，專注於帶領會員在實戰中從 0 到 1 獨立開發並上線具備完整商業變現能力的海外級 AI 工具產品。
         </p>
       </Section>
 
@@ -109,7 +128,7 @@ export function AcademyBrochure() {
           </p>
         </InnerCard>
         <InnerCard>
-          <h3 className="mb-2 font-semibold">👨💼 導師背景：為什麼是朱Sir</h3>
+          <h3 className="mb-2 font-semibold">👨‍💼 導師背景：Felix Zhu</h3>
           <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
             知名學府計算機科學學士 + 阿里巴巴集團技術專家 + 10年程序員經驗。朱Sir 不是純講師，而是真正在企業規模系統開發中實踐過的工程師。他將自己在大型互聯網平台的架構設計經驗，轉化為適合初學者的教學方法。
           </p>
@@ -196,9 +215,31 @@ export function AcademyBrochure() {
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
           一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <WebinarSignupButton />
-          <JoinLifetimeButton variant="dark">立即加入 Lifetime 會員</JoinLifetimeButton>
+        <div className="mt-6 flex justify-center">
+          <JoinLifetimeButton variant="dark" size="lg">
+            立即加入 Lifetime 會員
+          </JoinLifetimeButton>
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">會員的話</h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+          來自創辦人、企業負責人和剛拿到 offer 的會員。
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {TESTIMONIALS.map((item) => (
+            <figure
+              key={item.name}
+              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-950"
+            >
+              <blockquote className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">“{item.quote}”</blockquote>
+              <figcaption className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                <p className="font-semibold text-slate-950 dark:text-white">{item.name}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.role}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
     </div>
