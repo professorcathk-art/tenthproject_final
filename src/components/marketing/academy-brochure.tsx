@@ -279,17 +279,21 @@ export function AcademyBrochure() {
         </div>
       </section>
 
-      <section className="course-rise relative mt-14 overflow-hidden rounded-3xl border border-slate-200 px-4 py-8 sm:px-8 sm:py-12 dark:border-slate-800">
-        <img
-          src="/images/members-gathering.jpg"
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-[center_40%] blur-md"
-        />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-white/62 dark:bg-slate-950/75" />
-        <div className="relative">
-          <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">會員的話</h2>
-          <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3">
+      <section className="course-rise mt-14 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800">
+        <div className="relative h-56 sm:h-72">
+          <img
+            src="/images/members-gathering.jpg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_32%] blur-[1px]"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-slate-950/25" />
+          <h2 className="absolute bottom-5 left-5 text-2xl font-semibold tracking-[-0.03em] text-white drop-shadow-sm sm:bottom-6 sm:left-8 sm:text-3xl">
+            會員的話
+          </h2>
+        </div>
+        <div className="bg-slate-50 px-4 py-5 sm:px-8 sm:py-6 dark:bg-slate-950">
+          <div className="grid items-stretch gap-4 md:grid-cols-3">
             {TESTIMONIALS.map((item) => (
               <figure
                 key={item.name}
