@@ -279,24 +279,33 @@ export function AcademyBrochure() {
         </div>
       </section>
 
-      <section className="course-rise mt-14">
-        <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">會員的話</h2>
-        <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3">
-          {TESTIMONIALS.map((item) => (
-            <figure
-              key={item.name}
-              className="flex h-full flex-col rounded-2xl border border-indigo-100 bg-white p-6 shadow-[0_20px_46px_-32px_rgba(79,70,229,0.55)] ring-1 ring-slate-200/80 dark:border-slate-700 dark:bg-slate-950 dark:ring-slate-800"
-            >
-              <span className="text-4xl leading-none font-serif text-indigo-400" aria-hidden>
-                “
-              </span>
-              <blockquote className="mt-3 flex-1 text-[15px] leading-7 text-slate-800 dark:text-slate-100">{item.quote}</blockquote>
-              <figcaption className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
-                <p className="font-semibold text-slate-950 dark:text-white">{item.name}</p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.role}</p>
-              </figcaption>
-            </figure>
-          ))}
+      <section className="course-rise relative mt-14 overflow-hidden rounded-3xl border border-slate-200 px-4 py-8 sm:px-8 sm:py-12 dark:border-slate-800">
+        <img
+          src="/images/members-gathering.jpg"
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-[center_40%] blur-md"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-white/62 dark:bg-slate-950/75" />
+        <div className="relative">
+          <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">會員的話</h2>
+          <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3">
+            {TESTIMONIALS.map((item) => (
+              <figure
+                key={item.name}
+                className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-950/95"
+              >
+                <span className="text-3xl leading-none font-serif text-slate-300" aria-hidden>
+                  “
+                </span>
+                <blockquote className="mt-3 flex-1 text-[15px] leading-7 text-slate-800 dark:text-slate-100">{item.quote}</blockquote>
+                <figcaption className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
+                  <p className="font-semibold text-slate-950 dark:text-white">{item.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.role}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
       </div>
