@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-const PRIVATE_PATHS = ["/admin", "/api/", "/dashboard", "/projects", "/learning", "/settings", "/vault", "/mcp"];
+const PRIVATE_PATHS = ["/admin", "/api/", "/dashboard", "/projects", "/learning", "/settings", "/vault", "/mcp", "/tutorial"];
 
 const AI_CRAWLERS = [
   "GPTBot",

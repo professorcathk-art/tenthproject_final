@@ -7,13 +7,6 @@ import { cn } from "@/lib/utils";
 
 const STACK = ["Cursor", "Vercel", "OpenAI/Deepseek API", "Supabase", "Stripe", "Figma", "MCP", "RAG", "Flutter"];
 
-const BUILD_STEPS = [
-  { name: "Cursor", note: "用 Prompt 寫出第一版" },
-  { name: "MCP", note: "把路線圖同步回專案" },
-  { name: "Supabase", note: "接上用戶與資料" },
-  { name: "Stripe", note: "打開收款閉環" },
-];
-
 const OUTCOMES = [
   {
     icon: Rocket,
@@ -45,7 +38,7 @@ function Section({ title, children, className }: { title: string; children: Reac
   return (
     <section
       className={cn(
-        "mb-6 rounded-2xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_18px_50px_-36px_rgba(15,23,42,0.45)] backdrop-blur-sm sm:p-8 dark:border-slate-800 dark:bg-slate-950/90",
+        "mb-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_18px_50px_-36px_rgba(15,23,42,0.45)] sm:p-8 dark:border-slate-800 dark:bg-slate-950",
         className,
       )}
     >
@@ -94,46 +87,15 @@ const FORMAT = [
   "所有教學材料均可終身存取，讓你隨時重溫學習內容。",
 ];
 
-function WorkflowPreview() {
-  return (
-    <aside className="course-rise relative hidden overflow-hidden rounded-3xl border border-white/80 bg-white/80 p-5 shadow-[0_28px_70px_-36px_rgba(79,70,229,0.55)] ring-1 ring-indigo-100 backdrop-blur-xl lg:block dark:border-slate-800 dark:bg-slate-950/80 dark:ring-slate-800" style={{ animationDelay: "120ms" }}>
-      <div className="mb-4 flex items-center justify-between text-xs font-medium text-slate-500">
-        <span>AI agent workflow</span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
-          live build
-        </span>
-      </div>
-      <ol className="space-y-2.5">
-        {BUILD_STEPS.map((step, index) => (
-          <li
-            key={step.name}
-            className="course-rise flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-            style={{ animationDelay: `${180 + index * 80}ms` }}
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-slate-950">
-              {index + 1}
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-slate-950 dark:text-white">{step.name}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{step.note}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </aside>
-  );
-}
-
 export function AcademyBrochure() {
   return (
     <div className="relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px]">
-        <div className="absolute left-1/2 top-[-220px] h-[520px] w-[min(880px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.28),rgba(139,92,246,0.14)_38%,transparent_70%)] blur-2xl" />
+        <div className="absolute left-1/2 top-[-180px] h-[420px] w-[min(880px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22),rgba(139,92,246,0.08)_42%,transparent_72%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(15,23,42,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_1px,transparent_1px)]" />
       </div>
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <header className="mb-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+      <header className="mb-14 max-w-3xl">
         <div>
           <p className="course-rise inline-flex max-w-full flex-wrap rounded-full border border-amber-200/80 bg-amber-50/90 px-3 py-1.5 text-sm font-semibold text-amber-950 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
             🔥 限時 Lifetime 終身會員優惠 · Tenth Project Club 會員
@@ -150,18 +112,11 @@ export function AcademyBrochure() {
           <p className="course-rise mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300" style={{ animationDelay: "120ms" }}>
             一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
           </p>
-          <div className="course-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "180ms" }}>
+          <div className="course-rise mt-8" style={{ animationDelay: "180ms" }}>
             <JoinLifetimeButton size="lg" />
-            <a
-              href="#outline"
-              className="inline-flex h-14 w-full items-center justify-center rounded-full border border-slate-200 bg-white/80 px-8 text-base font-semibold text-slate-900 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white sm:w-auto dark:border-slate-700 dark:bg-slate-900/70 dark:text-white dark:hover:border-indigo-400"
-            >
-              查看課程大綱
-            </a>
           </div>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">前阿里技術專家 Felix Zhu 親授 · 實戰專案導向</p>
         </div>
-        <WorkflowPreview />
       </header>
 
       <Section title="🎯 核心理念" className="course-rise">

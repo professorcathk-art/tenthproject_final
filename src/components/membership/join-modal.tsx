@@ -8,7 +8,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -81,16 +80,17 @@ export function JoinModal({
         if (!next) setError("");
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md border-white/20 bg-white/80 backdrop-blur-xl dark:bg-slate-950/80">
-        <DialogHeader>
-          <DialogTitle>{copy.title}</DialogTitle>
-          <DialogDescription>{copy.subtitle}</DialogDescription>
+      <DialogContent className="max-h-[90vh] gap-5 overflow-y-auto border border-slate-200 bg-white p-5 shadow-xl sm:max-w-[28rem] sm:p-6 dark:border-slate-800 dark:bg-slate-950">
+        <DialogHeader className="gap-1.5 pr-8">
+          <DialogTitle className="text-lg leading-snug font-semibold tracking-[-0.02em]">{copy.title}</DialogTitle>
+          <DialogDescription className="text-sm leading-relaxed text-slate-500">{copy.subtitle}</DialogDescription>
         </DialogHeader>
-        <div className="mb-6 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 dark:border-amber-800 dark:from-amber-950/30 dark:to-orange-950/30">
-          <div className="mb-1.5 flex items-start gap-2 font-semibold text-amber-900 dark:text-amber-400">🔥 {copy.promoTitle}</div>
-          <p className="text-sm leading-relaxed text-amber-800 dark:text-amber-200">{copy.promo}</p>
+        <div className="rounded-xl border border-amber-200/80 bg-amber-50 px-4 py-3.5 dark:border-amber-900/60 dark:bg-amber-950/30">
+          <p className="text-sm font-semibold text-amber-950 dark:text-amber-100">🔥 {copy.promoTitle}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">{copy.promo}</p>
+          <p className="mt-2 border-t border-amber-200/80 pt-2 text-sm leading-6 text-slate-600 dark:border-amber-900/60 dark:text-slate-300">{copy.promoNote}</p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="lifetime-name">{copy.name} *</Label>
             <Input
@@ -126,11 +126,9 @@ export function JoinModal({
             />
           </div>
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          <DialogFooter>
-            <Button type="submit" disabled={loading} className="h-12 w-full px-6 text-base sm:w-auto">
-              {loading ? copy.submitting : copy.submit}
-            </Button>
-          </DialogFooter>
+          <Button type="submit" disabled={loading} className="mt-1 h-12 w-full text-base">
+            {loading ? copy.submitting : copy.submit}
+          </Button>
         </form>
       </DialogContent>
     </Dialog>

@@ -324,8 +324,8 @@ export const dictionaries = {
       email: "電子郵件 (Email Address)",
       whatsapp: "WhatsApp 聯絡電話",
       promoTitle: "限時優惠：Lifetime Plan 終身方案",
-      promo:
-        "享受全套核心課程、專案規劃工具、VIP 社群與雙導師支援等會員福利，與會員們盡情交流，原價 HK$12,600 / 年。現在 Lifetime 計劃限時開放！一次付費，終身享受所有會員權限及未來更新！",
+      promo: "享受全套核心課程、專案規劃工具、VIP 社群與雙導師支援等會員福利，與會員們盡情交流。",
+      promoNote: "原價 HK$12,600 / 年。現在 Lifetime 計劃限時開放，一次付費，終身享受所有會員權限及未來更新。",
       submit: "馬上加入鎖定名額",
       submitting: "正在前往付款…",
       error: "無法建立付款，請稍後再試。",
@@ -1210,8 +1210,8 @@ export const dictionaries = {
       email: "Email address",
       whatsapp: "WhatsApp number",
       promoTitle: "Limited-time offer: Lifetime Plan",
-      promo:
-        "Get the full core curriculum, project-planning tools, the VIP community, and support from both mentors — then actually talk with other members. Regular price: HK$12,600 / year. The Lifetime plan is open for a limited time. Pay once, and keep every member benefit and future update for life.",
+      promo: "Get the full core curriculum, project-planning tools, the VIP community, and support from both mentors — then talk with other members.",
+      promoNote: "Regular price HK$12,600 / year. The Lifetime plan is open for a limited time. Pay once, and keep every member benefit and future update for life.",
       submit: "Join now and lock your seat",
       submitting: "Opening checkout…",
       error: "We could not start checkout. Please try again.",
