@@ -1,14 +1,54 @@
 "use client";
 
+import { CreditCard, Repeat, Rocket, Store } from "lucide-react";
 import { JoinLifetimeButton } from "@/components/membership/join-lifetime-button";
 import { MembershipSyllabus } from "@/components/membership/membership-syllabus";
+import { cn } from "@/lib/utils";
 
-const TITLE = "Tenth Project Club會員：Vibe Coding 與 AI Agent 從零到工具創作高手MasterClass";
-const BADGE = "🔥 限時Lifetime 終身會員優惠";
+const STACK = ["Cursor", "Vercel", "OpenAI/Deepseek API", "Supabase", "Stripe", "Figma", "MCP", "RAG", "Flutter"];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+const BUILD_STEPS = [
+  { name: "Cursor", note: "用 Prompt 寫出第一版" },
+  { name: "MCP", note: "把路線圖同步回專案" },
+  { name: "Supabase", note: "接上用戶與資料" },
+  { name: "Stripe", note: "打開收款閉環" },
+];
+
+const OUTCOMES = [
+  {
+    icon: Rocket,
+    index: "01",
+    title: "獨立交付完整 AI 工具",
+    body: "從需求洞察到產品發佈，全程實戰復刻如 StealthWriter 等高頻需求的 AI SaaS 產品，含完整用戶體系與線上支付。",
+  },
+  {
+    icon: Store,
+    index: "02",
+    title: "具備商業營運能力的線上產品",
+    body: "在雙導師帶領下完成真實產品上線，具備收取訂閱費與點數付費機制。",
+  },
+  {
+    icon: CreditCard,
+    index: "03",
+    title: "完整端到端變現閉環",
+    body: "掌握從免費體驗（Freemium）到付費轉化（Stripe Integration）的產品設計架構。",
+  },
+  {
+    icon: Repeat,
+    index: "04",
+    title: "可重複套用的敏捷開發 SOP",
+    body: "建立語言無關的編程思維與 Prompt 驅動開發流程，為日後獨立開發第二、第三個 AI 產品奠定堅實基礎。",
+  },
+];
+
+function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-950">
+    <section
+      className={cn(
+        "mb-6 rounded-2xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_18px_50px_-36px_rgba(15,23,42,0.45)] backdrop-blur-sm sm:p-8 dark:border-slate-800 dark:bg-slate-950/90",
+        className,
+      )}
+    >
       <h2 className="mb-6 border-b border-slate-200/80 pb-3 text-xl font-semibold tracking-[-0.02em] dark:border-slate-800">
         {title}
       </h2>
@@ -30,19 +70,19 @@ const TESTIMONIALS = [
     name: "Eugene",
     role: "AI Startup 創辦人，估值超 500 萬美元",
     quote:
-      "The best no-fluff starting point if you want to ship SaaS without fighting syntax. It shows you how to scope small and iterate fast — you can get moving in under two hours. Super detailed, and I highly recommend it.",
+      "The clearest starting point if you want to ship SaaS without fighting syntax. You learn to scope small and iterate fast, and you can be building within two hours.",
   },
   {
     name: "Cody",
     role: "外貿企業負責人，年營收過千萬港元",
     quote:
-      "Unlike surface-level hype tutorials, this explains what actually happens under the hood: how an LLM decides to call a tool, manage state, and recover from errors. It strikes a rare balance between a clear, structured curriculum and genuine technical depth, and it ends with a benchmarked project you can put on a resume.",
+      "It shows what happens under the hood: how a model calls a tool, keeps state, and recovers from errors. Clear structure, real depth, and a project you can show.",
   },
   {
     name: "Mike",
     role: "Secured a job offer from J.P. Morgan",
     quote:
-      "Built for non-coders who want time back on Monday morning, not more theory. It focuses on automating repetitive admin work, summarizing long financial and legal documents safely, and keeping company data secure.",
+      "Built for non-coders who want Monday-morning time back, not more theory. Automate admin work, summarize long documents safely, and keep company data secure.",
   },
 ];
 
@@ -54,49 +94,112 @@ const FORMAT = [
   "所有教學材料均可終身存取，讓你隨時重溫學習內容。",
 ];
 
+function WorkflowPreview() {
+  return (
+    <aside className="course-rise relative hidden overflow-hidden rounded-3xl border border-white/80 bg-white/80 p-5 shadow-[0_28px_70px_-36px_rgba(79,70,229,0.55)] ring-1 ring-indigo-100 backdrop-blur-xl lg:block dark:border-slate-800 dark:bg-slate-950/80 dark:ring-slate-800" style={{ animationDelay: "120ms" }}>
+      <div className="mb-4 flex items-center justify-between text-xs font-medium text-slate-500">
+        <span>AI agent workflow</span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
+          live build
+        </span>
+      </div>
+      <ol className="space-y-2.5">
+        {BUILD_STEPS.map((step, index) => (
+          <li
+            key={step.name}
+            className="course-rise flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+            style={{ animationDelay: `${180 + index * 80}ms` }}
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-slate-950">
+              {index + 1}
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-950 dark:text-white">{step.name}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{step.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
+
 export function AcademyBrochure() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <header className="mb-12 max-w-4xl">
-        <p className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100">
-          {BADGE}
-        </p>
-        <h1 className="mt-5 text-[1.65rem] font-semibold leading-[1.2] tracking-[-0.03em] text-balance text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">
-          {TITLE}
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
-        </p>
-        <div className="mt-8">
-          <JoinLifetimeButton size="lg" />
+    <div className="relative overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px]">
+        <div className="absolute left-1/2 top-[-220px] h-[520px] w-[min(880px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.28),rgba(139,92,246,0.14)_38%,transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(15,23,42,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.16)_1px,transparent_1px)]" />
+      </div>
+      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <header className="mb-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+        <div>
+          <p className="course-rise inline-flex max-w-full flex-wrap rounded-full border border-amber-200/80 bg-amber-50/90 px-3 py-1.5 text-sm font-semibold text-amber-950 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
+            🔥 限時 Lifetime 終身會員優惠 · Tenth Project Club 會員
+          </p>
+          <h1
+            className="course-rise mt-5 text-[1.7rem] font-semibold leading-[1.18] tracking-[-0.035em] text-balance text-slate-950 sm:text-4xl lg:text-[2.7rem] dark:text-white"
+            style={{ animationDelay: "60ms" }}
+          >
+            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 bg-clip-text text-transparent">
+              Vibe Coding 與 AI Agent
+            </span>{" "}
+            從零到工具創作高手 MasterClass
+          </h1>
+          <p className="course-rise mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300" style={{ animationDelay: "120ms" }}>
+            一次加入，永久享用所有核心主修課、高階實戰 Workshop、AI 專案規劃工具與導師社群支援。
+          </p>
+          <div className="course-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "180ms" }}>
+            <JoinLifetimeButton size="lg" />
+            <a
+              href="#outline"
+              className="inline-flex h-14 w-full items-center justify-center rounded-full border border-slate-200 bg-white/80 px-8 text-base font-semibold text-slate-900 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white sm:w-auto dark:border-slate-700 dark:bg-slate-900/70 dark:text-white dark:hover:border-indigo-400"
+            >
+              查看課程大綱
+            </a>
+          </div>
+          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">前阿里技術專家 Felix Zhu 親授 · 實戰專案導向</p>
         </div>
+        <WorkflowPreview />
       </header>
 
-      <Section title="🎯 核心理念">
+      <Section title="🎯 核心理念" className="course-rise">
         <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-          採納「項目導向學習（PBL）」機制，由前阿里技術專家 Felix Zhu 帶領，結合現代 AI 開發工具鏈（Cursor、Vercel、OpenAI/Deepseek API、Supabase、Stripe、Figma、MCP、RAG、Flutter 等）。我們不講空洞理論，專注於帶領會員在實戰中從 0 到 1 獨立開發並上線具備完整商業變現能力的海外級 AI 工具產品。
+          採納「項目導向學習（PBL）」機制，由<strong className="font-semibold text-slate-950 dark:text-white">前阿里技術專家 Felix Zhu</strong>帶領，結合現代 AI 開發工具鏈（Cursor、Vercel、OpenAI/Deepseek API、Supabase、Stripe、Figma、MCP、RAG、Flutter 等）。我們不講空洞理論，專注於帶領會員在實戰中從 0 到 1 獨立開發並上線具備完整商業變現能力的海外級 AI 工具產品。
         </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {STACK.map((item) => (
+            <span
+              key={item}
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-200"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
       </Section>
 
-      <Section title="學習成果保證">
-        <ul className="space-y-3 text-[15px] text-slate-600 dark:text-slate-300">
-          <li>
-            <strong className="text-slate-900 dark:text-white">獨立交付完整 AI 工具：</strong>
-            從需求洞察到產品發佈，全程實戰復刻如 StealthWriter 等高頻需求的 AI SaaS 產品，含完整用戶體系與線上支付。
-          </li>
-          <li>
-            <strong className="text-slate-900 dark:text-white">具備商業營運能力的線上產品：</strong>
-            在雙導師帶領下完成真實產品上線，具備收取訂閱費與點數付費機制。
-          </li>
-          <li>
-            <strong className="text-slate-900 dark:text-white">完整端到端變現閉環：</strong>
-            掌握從免費體驗（Freemium）到付費轉化（Stripe Integration）的產品設計架構。
-          </li>
-          <li>
-            <strong className="text-slate-900 dark:text-white">可重複套用的敏捷開發 SOP：</strong>
-            建立語言無關的編程思維與 Prompt 驅動開發流程，為日後獨立開發第二、第三個 AI 產品奠定堅實基礎。
-          </li>
-        </ul>
+      <Section title="學習成果保證" className="course-rise">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {OUTCOMES.map((item) => (
+            <article
+              key={item.index}
+              className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white hover:shadow-[0_18px_40px_-28px_rgba(79,70,229,0.45)] dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-indigo-500 dark:hover:bg-slate-900"
+            >
+              <div className="mb-3 flex items-start gap-3">
+                <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200 dark:bg-slate-950 dark:text-indigo-300 dark:ring-slate-700">
+                  <item.icon className="size-4" aria-hidden />
+                </span>
+                <h3 className="text-base font-semibold leading-snug text-slate-950 dark:text-white">
+                  <span className="mr-1.5 text-indigo-600 dark:text-indigo-300">{item.index}</span>
+                  {item.title}
+                </h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
+            </article>
+          ))}
+        </div>
       </Section>
 
       <Section title="🎁 成品：您將獲得什麼？">
@@ -222,19 +325,19 @@ export function AcademyBrochure() {
         </div>
       </section>
 
-      <section className="mt-14">
+      <section className="course-rise mt-14">
         <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">會員的話</h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-          來自創辦人、企業負責人和剛拿到 offer 的會員。
-        </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.name}
-              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-950"
+              className="flex h-full flex-col rounded-2xl border border-indigo-100 bg-white p-6 shadow-[0_20px_46px_-32px_rgba(79,70,229,0.55)] ring-1 ring-slate-200/80 dark:border-slate-700 dark:bg-slate-950 dark:ring-slate-800"
             >
-              <blockquote className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">“{item.quote}”</blockquote>
-              <figcaption className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <span className="text-4xl leading-none font-serif text-indigo-400" aria-hidden>
+                “
+              </span>
+              <blockquote className="mt-3 flex-1 text-[15px] leading-7 text-slate-800 dark:text-slate-100">{item.quote}</blockquote>
+              <figcaption className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <p className="font-semibold text-slate-950 dark:text-white">{item.name}</p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.role}</p>
               </figcaption>
@@ -242,6 +345,7 @@ export function AcademyBrochure() {
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }
