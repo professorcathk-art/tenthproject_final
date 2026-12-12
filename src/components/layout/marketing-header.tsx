@@ -28,6 +28,9 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
 
+  const onMembership = pathname === "/membership";
+  const skoolHref = "https://www.skool.com/second-life-lab-6495/about";
+
   const links = [
     { href: "/#about", label: dict.nav.about, icon: Users },
     { href: "/courses", label: dict.nav.academyMembers, icon: GraduationCap },
@@ -92,12 +95,27 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
             className={overHero ? "border-white/20 bg-white/10 text-white hover:bg-white/15 hover:text-white" : undefined}
           />
           <LanguageToggle tone={overHero ? "inverse" : "default"} />
+          {onMembership ? (
+            <a
+              href={skoolHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "hidden rounded-full px-3 font-semibold lg:inline-flex",
+                overHero && "bg-white text-slate-950 hover:bg-white/90",
+              )}
+            >
+              立即加入 Skool 社群 ($59/月)
+            </a>
+          ) : null}
           {loggedIn ? (
             <Link
               href="/menu"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "hidden rounded-full font-semibold min-[400px]:inline-flex",
+                onMembership && "lg:hidden",
                 overHero && "bg-white text-slate-950 hover:bg-white/90",
               )}
             >
@@ -110,21 +128,24 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "sm" }),
                   "hidden font-semibold min-[380px]:inline-flex",
+                  onMembership && "lg:hidden",
                   overHero && "text-white hover:bg-white/10 hover:text-white",
                 )}
               >
                 {dict.nav.login}
               </Link>
-              <Link
-                href="/enterprise#booking"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "hidden rounded-full font-semibold md:inline-flex",
-                  overHero && "border-white/30 bg-white/10 text-white hover:bg-white/15 hover:text-white",
-                )}
-              >
-                {dict.nav.bookConsult}
-              </Link>
+              {onMembership ? null : (
+                <Link
+                  href="/enterprise#booking"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "sm" }),
+                    "hidden rounded-full font-semibold md:inline-flex",
+                    overHero && "border-white/30 bg-white/10 text-white hover:bg-white/15 hover:text-white",
+                  )}
+                >
+                  {dict.nav.bookConsult}
+                </Link>
+              )}
             </>
           )}
 
@@ -139,6 +160,16 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <div className="mt-10 flex flex-col gap-1">
+                {onMembership ? (
+                  <a
+                    href={skoolHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-2 inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white"
+                  >
+                    立即加入 Skool 社群 ($59/月)
+                  </a>
+                ) : null}
                 {links.map((item) => {
                   const Icon = item.icon;
                   return (
