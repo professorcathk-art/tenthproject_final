@@ -36,7 +36,7 @@ export default async function PrivacyPage() {
             <h2>儲存與第三方</h2>
             <p>資料可能儲存於 Supabase 與部署平台（例如 Vercel）。AI 分析可能經由 AIML／OpenAI 相容 API 處理。我們不會出售你的個人資料。</p>
             <h2>Cookie</h2>
-            <p>我們使用必要 Cookie 維持登入與語言設定（繁體中文為預設，可切換 English）。</p>
+            <p>我們使用必要 Cookie 維持登入與語言設定（繁體中文為預設，可切換 English）。我們亦使用 Meta（Facebook）Pixel 量度廣告與頁面瀏覽，Pixel ID 為 887063237490214。</p>
             <h2>你的權利</h2>
             <p>你可要求查閱、更正或刪除個人資料。請以電郵聯絡管理員：{PUBLIC_CONTACT_EMAIL}。</p>
             <h2>政策更新</h2>
@@ -60,7 +60,7 @@ export default async function PrivacyPage() {
             <h2>Storage and processors</h2>
             <p>Data may be stored with Supabase and our hosting provider (e.g. Vercel). AI analysis may be processed via an AIML / OpenAI-compatible API. We do not sell personal data.</p>
             <h2>Cookies</h2>
-            <p>We use essential cookies for sign-in and language (Traditional Chinese by default; English optional).</p>
+            <p>We use essential cookies for sign-in and language (Traditional Chinese by default; English optional). We also use a Meta (Facebook) Pixel, ID 887063237490214, to measure ads and page views.</p>
             <h2>Your rights</h2>
             <p>You may request access, correction, or deletion by emailing {PUBLIC_CONTACT_EMAIL}.</p>
             <h2>Updates</h2>

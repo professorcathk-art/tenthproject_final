@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider } from "@/components/i18n/provider";
 import { JoinLifetimeProvider } from "@/components/membership/join-lifetime-provider";
 import { ThemeProvider } from "@/components/theme/provider";
+import { FacebookPixel } from "@/components/analytics/facebook-pixel";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getLocale, getDict } from "@/lib/i18n/server";
 import { OG_IMAGE, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -98,6 +99,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className={`${notoSans.className} min-h-full flex flex-col font-sans`}>
+        <FacebookPixel />
         <JsonLd />
         <ThemeProvider>
           <I18nProvider initialLocale={locale}>
