@@ -163,7 +163,7 @@ export function MembershipOffer() {
 
           <aside className="rounded-2xl border border-slate-800 bg-slate-950 px-5 py-6 text-white shadow-2xl sm:px-6 sm:py-7 lg:col-span-5">
             <p className="inline-flex max-w-full rounded-full border border-orange-400/40 bg-orange-500/15 px-3 py-1 text-sm font-semibold text-orange-200">
-              🔥 創始會員價 · 隨時可取消
+              🔥 體驗會員價 · 隨時可取消
             </p>
             <h2 className="mt-3 text-xl font-semibold tracking-[-0.02em]">Tenth Project 月費社群會員</h2>
             <p className="mt-4 text-sm text-slate-400 line-through">原價 US$299/月</p>
