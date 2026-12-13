@@ -12,6 +12,14 @@ declare global {
   }
 }
 
+export function trackSkoolCheckout() {
+  window.fbq?.("track", "InitiateCheckout", {
+    content_name: "Tenth Project Skool monthly membership",
+    currency: "USD",
+    value: 59,
+  });
+}
+
 export function FacebookPixel() {
   const pathname = usePathname();
   const firstView = useRef(true);

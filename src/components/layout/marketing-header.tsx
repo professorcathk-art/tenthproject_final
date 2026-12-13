@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageToggle } from "@/components/i18n/language-toggle";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useI18n } from "@/components/i18n/provider";
+import { SkoolCheckoutLink } from "@/components/analytics/skool-checkout-link";
 import { cn } from "@/lib/utils";
 
 export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
@@ -29,7 +30,6 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
   }, [isHome]);
 
   const onMembership = pathname === "/membership";
-  const skoolHref = "https://www.skool.com/second-life-lab-6495/about";
 
   const links = [
     { href: "/#about", label: dict.nav.about, icon: Users },
@@ -96,10 +96,7 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
           />
           <LanguageToggle tone={overHero ? "inverse" : "default"} />
           {onMembership ? (
-            <a
-              href={skoolHref}
-              target="_blank"
-              rel="noopener noreferrer"
+            <SkoolCheckoutLink
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "hidden rounded-full px-3 font-semibold lg:inline-flex",
@@ -107,7 +104,7 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
               )}
             >
               立即加入 Skool 社群 ($59/月)
-            </a>
+            </SkoolCheckoutLink>
           ) : null}
           {loggedIn ? (
             <Link
@@ -161,14 +158,9 @@ export function MarketingHeader({ loggedIn = false }: { loggedIn?: boolean }) {
             <SheetContent side="right" className="w-72">
               <div className="mt-10 flex flex-col gap-1">
                 {onMembership ? (
-                  <a
-                    href={skoolHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mb-2 inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white"
-                  >
+                  <SkoolCheckoutLink className="mb-2 inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-3 text-center text-sm font-semibold text-white">
                     立即加入 Skool 社群 ($59/月)
-                  </a>
+                  </SkoolCheckoutLink>
                 ) : null}
                 {links.map((item) => {
                   const Icon = item.icon;

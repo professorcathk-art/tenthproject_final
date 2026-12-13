@@ -1,7 +1,6 @@
 import { ChevronDown, Megaphone, Receipt, Users } from "lucide-react";
+import { SkoolCheckoutLink } from "@/components/analytics/skool-checkout-link";
 import { cn } from "@/lib/utils";
-
-export const SKOOL_URL = "https://www.skool.com/second-life-lab-6495/about";
 
 const HIGHLIGHTS = [
   "📅 含 12 月 19 日最新 Live Zoom Workshop",
@@ -126,20 +125,6 @@ const FAQS = [
   },
 ] as const;
 
-function SkoolLink({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}
-
 const primaryCta =
   "inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-5 text-center text-sm font-semibold text-slate-950 shadow-[0_16px_36px_-14px_rgba(15,23,42,0.75)] hover:bg-amber-100 sm:text-base dark:bg-amber-300 dark:text-slate-950 dark:hover:bg-amber-200";
 
@@ -197,7 +182,7 @@ export function MembershipOffer() {
                 <li key={item}>✅ {item}</li>
               ))}
             </ul>
-            <SkoolLink className={cn(primaryCta, "mt-6")}>前往 Skool 立即加入（US$59 / 月）↗</SkoolLink>
+            <SkoolCheckoutLink className={cn(primaryCta, "mt-6")}>前往 Skool 立即加入（US$59 / 月）↗</SkoolCheckoutLink>
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
               點擊將跳轉至 Skool 官方社群完成訂閱，開通後立即解鎖全部課程與直播連結。
             </p>
@@ -236,9 +221,9 @@ export function MembershipOffer() {
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 💡 所有月費會員無需額外付費，即可參與 12 月 19 日 Zoom 直播互動；課後亦可於 Skool 隨時重溫完整錄影。
               </p>
-              <SkoolLink className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-slate-950 px-5 text-center text-sm font-semibold text-white hover:bg-slate-800 sm:w-auto dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">
+              <SkoolCheckoutLink className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-slate-950 px-5 text-center text-sm font-semibold text-white hover:bg-slate-800 sm:w-auto dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">
                 加入會員鎖定席位 →
-              </SkoolLink>
+              </SkoolCheckoutLink>
             </div>
           </div>
         </section>
@@ -298,7 +283,7 @@ export function MembershipOffer() {
             ))}
           </div>
           <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-950 px-5 py-8 text-center text-white sm:px-8 dark:border-slate-700">
-            <SkoolLink className={cn(primaryCta, "sm:w-auto sm:px-8")}>立即加入 Tenth Project 月費社群（US$59 / 月）↗</SkoolLink>
+            <SkoolCheckoutLink className={cn(primaryCta, "sm:w-auto sm:px-8")}>立即加入 Tenth Project 月費社群（US$59 / 月）↗</SkoolCheckoutLink>
           </div>
         </section>
       </div>
