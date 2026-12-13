@@ -127,17 +127,17 @@ export function MembershipOffer() {
 
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <section className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="inline-flex max-w-full rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-sm font-semibold text-balance text-orange-700">
-              🔥 限時創始優惠 · 原價 US$299/月 → 現僅 US$59/月
+              🔥 限時體驗優惠 · 原價 US$299/月 → 現僅 US$59/月
             </p>
-            <h1 className="mt-4 text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.035em] text-slate-950 sm:text-5xl dark:text-white">
+            <h1 className="mt-4 max-w-full text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.035em] text-balance text-slate-950 sm:text-4xl xl:text-5xl dark:text-white">
               Tenth Project
-              <span className="mt-1 block lg:whitespace-nowrap">
+              <span className="mt-1 block">
                 <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 bg-clip-text text-transparent">
                   AI Agent × Vibe Coding
-                </span>{" "}
-                月費社群
+                </span>
+                <span> 月費社群</span>
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
@@ -270,7 +270,7 @@ export function MembershipOffer() {
           <div className="mt-8 rounded-3xl border border-slate-800 bg-slate-950 px-5 py-8 text-center text-white sm:px-8">
             <h2 className="text-2xl font-semibold tracking-[-0.03em] text-balance">準備好用 AI Agent 升級你的工作與業務流程？</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-              立即以創始優惠價 US$59/月 加入 Tenth Project Skool 社群，鎖定 12 月 19 日直播席位並解鎖全部重溫課程。
+              立即以體驗優惠價 US$59/月 加入 Tenth Project Skool 社群，鎖定 12 月 19 日直播席位並解鎖全部重溫課程。
             </p>
             <SkoolCheckoutLink className={cn(orangeCta, "mt-6 sm:w-auto sm:px-8")}>
               立即加入 Tenth Project 月費社群（US$59 / 月）↗
